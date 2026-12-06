@@ -322,6 +322,12 @@ public class BalanceConfig : ScriptableObject
         new DifficultyStage(9, 0f, 0.05f, 0.95f),
     };
 
+    [Header("Controles táctiles (celular)")]
+    [Tooltip("Distancia mínima del deslizamiento del dedo, como fracción del alto de la pantalla.")]
+    [SerializeField, Range(0.02f, 0.3f)] private float swipeMinDistance = 0.06f;
+    [Tooltip("Segundos que un deslizamiento queda guardado hasta que el concursante lo usa.")]
+    [SerializeField, Min(0.05f)] private float swipeBufferTime = 0.25f;
+
     // Ronda
     public float RoundDuration => roundDuration;
     public float AnnouncementDuration => announcementDuration;
@@ -456,6 +462,8 @@ public class BalanceConfig : ScriptableObject
     public int HammerFromRound => hammerFromRound;
     public int WaterGapFromRound => waterGapFromRound;
     public float TargetCollectRatio => targetCollectRatio;
+    public float SwipeMinDistance => swipeMinDistance;
+    public float SwipeBufferTime => swipeBufferTime;
 
     /// <summary>Meta de estrellas de la ronda (sin apuesta ni penalización).</summary>
     public int GetGoal(int round) => baseGoal + goalPerRound * Mathf.Max(0, round - 1);

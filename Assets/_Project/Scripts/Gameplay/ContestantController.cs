@@ -228,18 +228,22 @@ public class ContestantController : MonoBehaviour
 
     private void ReadInput(GameManager gm)
     {
-        int direction = 0;
+        // Teclado o deslizar el dedo en el celular (TouchControls).
+        int direction = TouchControls.ConsumeLane();
         if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow)) direction -= 1;
         if (Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow)) direction += 1;
+        direction = Mathf.Clamp(direction, -1, 1);
         if (IsRuleApplied(gm, RuleType.Mirror)) direction = -direction;
         if (direction != 0) ChangeLane(direction);
 
-        if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow))
+        bool jumpPressed = TouchControls.ConsumeJump();
+        bool slidePressed = TouchControls.ConsumeSlide();
+        if (jumpPressed || Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow))
         {
             // Apretado en el aire: se guarda un momento y sale al aterrizar.
             if (!TryJump(gm) && jumping) jumpBufferedUntil = Time.time + jumpBufferTime;
         }
-        if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow))
+        if (slidePressed || Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow))
         {
             jumpBufferedUntil = -1f;
             TrySlide(gm);

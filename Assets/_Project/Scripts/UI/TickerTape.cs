@@ -60,7 +60,7 @@ public class TickerTape : MonoBehaviour
             "EN VIVO DESDE EL ESTUDIO 7",
             record,
             "TITO TRAMPA PROMETE NO HACER TRAMPA (MIENTE)",
-            "SI LO VES HACIENDO TRAMPA, ¡PRESIONA T!",
+            TouchControls.IsMobile ? "SI LO VES HACIENDO TRAMPA, ¡TOCA ACUSAR!" : "SI LO VES HACIENDO TRAMPA, ¡PRESIONA T!",
             "EL PÚBLICO CRECE CON CADA RONDA",
             $"PARTIDAS JUGADAS: {SaveManager.GamesPlayed}",
             "CADA PREMIO SALE UNA SOLA VEZ: ELIGE BIEN",

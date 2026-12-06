@@ -121,7 +121,8 @@ public class CoachMessages : MonoBehaviour
         if (!trickTipShown && gm.CurrentRound >= gm.Balance.FirstTrickRound)
         {
             trickTipShown = true;
-            Enqueue("¡DESDE AHORA TITO HACE TRAMPA!", "Si ves algo raro (estrellas, meta o controles), acúsalo con T", 3.5f);
+            string how = TouchControls.IsMobile ? "con el botón ¡ACUSAR!" : "con T";
+            Enqueue("¡DESDE AHORA TITO HACE TRAMPA!", $"Si ves algo raro (estrellas, meta o controles), acúsalo {how}", 3.5f);
         }
     }
 
@@ -322,14 +323,24 @@ public class CoachMessages : MonoBehaviour
         }
         else background.color = new Color(0.08f, 0.05f, 0.18f, 0.88f);
 
-        NewText(card, "Header", new Vector2(0f, -10f), new Vector2(880f, 26f), 18f, Gold, true).text = "CONTROLES";
-        (string key, string action)[] items =
-        {
-            ("A / D", "carril (o flechas)"),
-            ("ESPACIO / W", "saltar"),
-            ("S", "deslizarse (o flecha abajo)"),
-            ("ESC", "pausa"),
-        };
+        bool mobile = TouchControls.IsMobile;
+        NewText(card, "Header", new Vector2(0f, -10f), new Vector2(880f, 26f), 18f, Gold, true).text =
+            mobile ? "CONTROLES: DESLIZA EL DEDO" : "CONTROLES";
+        (string key, string action)[] items = mobile
+            ? new[]
+            {
+                ("A LOS LADOS", "cambiar de carril"),
+                ("ARRIBA", "saltar"),
+                ("ABAJO", "deslizarse"),
+                ("¡ACUSAR!", "botón si Tito hace trampa"),
+            }
+            : new[]
+            {
+                ("A / D", "carril (o flechas)"),
+                ("ESPACIO / W", "saltar"),
+                ("S", "deslizarse (o flecha abajo)"),
+                ("ESC", "pausa"),
+            };
         for (int i = 0; i < items.Length; i++)
         {
             float x = -315f + i * 210f;
